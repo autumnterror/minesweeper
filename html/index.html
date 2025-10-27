@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Minesweeper — тонкий фронт</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+    <div class="brand"><div class="dot"></div> Minesweeper</div>
+    <div class="status">
+        <span id="health" class="badge info">проверка API…</span>
+        <span id="gameStatus" class="badge ok" style="display:none"></span>
+    </div>
+</header>
+
+<main>
+    <section class="left">
+        <div class="panel">
+            <div class="controls" id="controls">
+                <div style="grid-column:1/3">
+                    <label for="sizeX">Ширина</label>
+                    <input id="sizeX" type="number" min="5" max="60" value="12" />
+                </div>
+                <div style="grid-column:3/5">
+                    <label for="sizeY">Высота</label>
+                    <input id="sizeY" type="number" min="5" max="40" value="12" />
+                </div>
+                <div style="grid-column:5/7">
+                    <label for="mines">Мины</label>
+                    <input id="mines" type="number" min="1" max="400" value="20" />
+                </div>
+                <div class="toolbar" style="grid-column:7/9">
+                    <button id="newGame">Новая игра</button>
+                    <button id="resetBtn" class="secondary">Сброс</button>
+                </div>
+                <div class="spacer"></div>
+                <div class="toolbar" style="grid-column:1/-1;justify-content:space-between">
+                    <div class="legend">
+                        <span>⛳ Флаг: ПКМ / долгий тап / режим «Флаги»</span>
+                        <span>• Осталось мин: <span class="counter" id="minesLeft">—</span></span>
+                        <span>• ID: <span id="gameId">—</span></span>
+                    </div>
+                    <label class="toggle"><input id="flagMode" type="checkbox" /> Режим «Флаги»</label>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="board-wrap">
+        <div id="board" class="board" aria-label="Игровое поле"></div>
+    </section>
+</main>
+
+<div id="toast" class="toast"></div>
+<div class="footer">Мини-фронт на чистом HTML/JS. Ожидает бэкенд с маршрутами /api/… на том же origin.</div>
+
+<script src="script.js"></script>
+</body>
+</html>
